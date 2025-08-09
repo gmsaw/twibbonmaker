@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twibbon Maker</title>
+    <link href="./styles.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Load Header -->
+    <header class="bg-blue-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Twibbon Maker</h1>
+            <div class="flex items-center gap-2">
+                <label for="version-select" class="text-sm">Versi:</label>
+                <select id="version-select" class="text-black px-2 py-1 rounded">
+                    <option value="./index.html" selected>v1.0</option>
+                    <option value="./indexv2.html">v2.0</option>
+                </select>                
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+
+            <!-- Upload Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                    <h2 class="text-lg font-semibold mb-2">Upload Frame</h2>
+                    <p class="text-sm text-gray-500 mb-3">(Format PNG dengan background transparan)</p>
+                    <input type="file" id="frame-upload" accept="image/png" class="hidden">
+                    <label for="frame-upload" class="cursor-pointer bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded inline-block">
+                        Pilih Frame
+                    </label>
+                    <div id="frame-preview" class="mt-3 text-sm text-gray-500">Belum ada frame</div>
+                </div>
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                    <h2 class="text-lg font-semibold mb-2">Upload Foto</h2>
+                    <p class="text-sm text-gray-500 mb-3">(Format JPG/PNG)</p>
+                    <input type="file" id="photo-upload" accept="image/*" class="hidden">
+                    <label for="photo-upload" class="cursor-pointer bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded inline-block">
+                        Pilih Foto
+                    </label>
+                    <div id="photo-preview" class="mt-3 text-sm text-gray-500">Belum ada foto</div>
+                </div>
+            </div>
+            
+            <!-- Canvas Area -->
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold mb-3">Atur Posisi Foto</h2>
+                <div class="bg-gray-200 rounded-lg overflow-hidden">
+                    <canvas id="twibbon-canvas" class="mx-auto block border border-gray-300"></canvas>
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Zoom Foto</label>
+                    <input type="range" id="zoom-control" min="0.1" max="2" step="0.1" value="1" class="w-full">
+                    <div class="text-center text-sm text-gray-500"><span id="zoom-value">100</span>%</div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Rotasi Foto</label>
+                    <input type="range" id="rotate-control" min="-180" max="180" value="0" class="w-full">
+                    <div class="text-center text-sm text-gray-500"><span id="rotate-value">0</span>°</div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Opacity Foto</label>
+                    <input type="range" id="opacity-control" min="0" max="1" step="0.1" value="1" class="w-full">
+                    <div class="text-center text-sm text-gray-500"><span id="opacity-value">100</span>%</div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <button id="reset-btn" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-6 rounded">
+                    Reset
+                </button>
+                <button id="download-btn" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded">
+                    Download Twibbon
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Footer -->
+    <footer class="bg-gray-800 text-white py-4 mt-8">
+        <div class="container mx-auto text-center text-sm">
+            <p>&copy; 2025 Twibbon Maker - Semua Hak Dilindungi</p>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+</html>
